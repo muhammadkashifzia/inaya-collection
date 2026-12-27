@@ -25,7 +25,14 @@
                 {{-- Header with Logo --}}
                 <tr>
                     <td align="center" style="background-color:#0b1d36; padding:28px 24px;">
-                        <img src="{{ config('app.frontend_url') }}/gulmariya-logo-no-collection.svg" alt="{{ $storeName }}" width="200" style="display:block; width:200px; max-width:100%; height:auto; border:0; outline:none; text-decoration:none;">
+                        @php
+                            $frontendUrl = config('app.frontend_url') ?: 'https://gulmaria.com';
+                            $logoUrl = rtrim($frontendUrl, '/') . '/gulmariya-logo-no-collection.svg';
+                        @endphp
+                        <img src="{{ $logoUrl }}" 
+                             alt="{{ $storeName }}" 
+                             width="200" 
+                             style="display:block; width:200px; max-width:100%; height:auto; border:0; outline:none; text-decoration:none;">
                     </td>
                 </tr>
 
